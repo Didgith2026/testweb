@@ -1,0 +1,240 @@
+/* TESTWEB - tests theoriques de certification : tout est dessine dans une scene de 1280 x 800, mise a l'echelle par app.js */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #111; overflow: hidden;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
+
+#cadre { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+#scene { position: relative; width: 1280px; height: 800px; flex: none; transform-origin: center center;
+  background: #000; overflow: hidden; box-shadow: 0 0 40px #000; }
+
+.ecran { position: absolute; inset: 0; display: none; }
+.ecran.actif { display: block; animation: apparait .25s ease-out; }
+@keyframes apparait { from { opacity: 0; } to { opacity: 1; } }
+
+.fond { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.diapo { position: absolute; object-fit: fill; background: #fff; box-shadow: 0 2px 12px rgba(0,0,0,.6); }
+
+button { font: inherit; cursor: pointer; }
+.bt-image { position: absolute; padding: 0; border: 0; background: none; transition: transform .12s; overflow: hidden; }
+.bt-image img { width: 100%; height: 100%; object-fit: contain; display: block; }
+/* Les images de boutons WinDev sont des bandes de plusieurs états côte à côte : on n'affiche que le premier */
+img[data-etats="2"] { width: 200% !important; max-width: none; object-fit: fill !important; }
+img[data-etats="3"] { width: 300% !important; max-width: none; object-fit: fill !important; }
+img[data-etats="4"] { width: 400% !important; max-width: none; object-fit: fill !important; }
+img[data-etats="5"] { width: 500% !important; max-width: none; object-fit: fill !important; }
+.bt-image:active img[data-etats] { transform: translateX(calc(-100% / var(--n, 2))); }
+.bt-image:active img[data-etats="5"] { --n: 5; }
+.icone { width: 88px; height: 88px; flex: none; overflow: hidden; display: flex; align-items: center; }
+.icone img { width: 100%; height: auto; max-height: 100%; object-fit: contain; display: block; }
+.icone img[data-etats] { height: 88px; max-height: none; }
+/* Animation des images du menu : petit saut quand on survole la carte */
+.carte .icone { transform-origin: 50% 90%; }
+.carte:hover .icone { animation: saute .6s ease-in-out infinite; }
+@keyframes saute {
+  0%, 100% { transform: translateY(0) scale(1); }
+  40% { transform: translateY(-10px) scale(1.08); }
+  60% { transform: translateY(-10px) scale(1.08); }
+}
+@media (prefers-reduced-motion: reduce) { .carte .icone { animation: none !important; } }
+.bt-image:hover { transform: scale(1.06); }
+.bt-image:active { transform: scale(.96); }
+.bt-image:focus-visible, .rep:focus-visible, .carte:focus-visible, .onglet:focus-visible, .bt-texte:focus-visible {
+  outline: 4px solid #ffd400; outline-offset: 3px; }
+
+.legende { position: absolute; text-align: center; color: #fff; font-weight: 700; font-size: 22px;
+  letter-spacing: 1px; text-shadow: 0 2px 4px #000; }
+
+.bt-texte { position: absolute; padding: 10px 18px; border: 2px solid rgba(255,255,255,.6); border-radius: 8px;
+  background: rgba(0,0,0,.55); color: #fff; font-size: 18px; font-weight: 600; }
+.bt-texte:hover { background: rgba(255,255,255,.18); }
+.bt-texte.discret { font-size: 14px; padding: 8px 12px; opacity: .7; }
+
+.bt-quitter { position: absolute; right: 26px; top: 8px; padding: 4px 12px; border: 0; border-radius: 6px;
+  background: rgba(0,0,0,.55); color: #fff; font-size: 15px; z-index: 5; }
+.bt-quitter:hover { background: #b00; }
+
+/* ---------- Menu ---------- */
+.menu-tete { position: absolute; left: 30px; top: 58px; right: 30px; display: flex; align-items: center; gap: 18px; color: #fff; }
+.menu-logo { width: 70px; height: 74px; object-fit: contain; background: #fff; border-radius: 10px; padding: 4px; }
+.menu-tete h1 { margin: 0; font-size: 27px; font-weight: 700; }
+.menu-tete p { margin: 4px 0 0; font-size: 19px; color: #9fe09f; }
+
+.onglets { position: absolute; left: 30px; top: 150px; display: flex; gap: 8px; }
+.onglet { padding: 10px 28px; border: 0; border-radius: 10px 10px 0 0; background: #555; color: #ddd;
+  font-size: 19px; font-weight: 700; letter-spacing: 1px; }
+.onglet.actif { background: #f2f2f2; color: #1d7a2a; }
+
+.grille { position: absolute; left: 30px; right: 30px; top: 196px; height: 530px; padding: 18px;
+  background: #f2f2f2; border-radius: 0 10px 10px 10px; overflow-y: auto;
+  display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 120px; gap: 14px; align-content: start; }
+.carte { position: relative; display: flex; align-items: center; gap: 12px; padding: 10px 12px; text-align: left;
+  border: 2px solid #ccc; border-radius: 10px; background: #fff; color: #222; transition: border-color .15s, transform .12s; }
+.carte:hover { border-color: #2e9a3a; transform: translateY(-2px); }
+.carte .titre { font-size: 17px; font-weight: 700; line-height: 1.2; }
+.carte .nbq { display: block; margin-top: 4px; font-size: 13px; font-weight: 400; color: #666; }
+.carte .score { position: absolute; right: 8px; bottom: 6px; display: flex; gap: 6px; font-size: 14px; font-weight: 700; }
+.score .v, .score .j { min-width: 30px; padding: 1px 7px; border-radius: 12px; text-align: center; }
+.score .v { background: #2e9a3a; color: #fff; }
+.score .j { background: #f3c300; color: #222; }
+.carte.fait { border-color: #2e9a3a; }
+
+/* ---------- Question ---------- */
+.rep { position: absolute; width: 70px; height: 70px; border: 0; border-radius: 10px;
+  background: linear-gradient(#a8a8a8, #7d7d7d); color: #fff; font-size: 36px; font-weight: 700;
+  box-shadow: 0 3px 6px rgba(0,0,0,.45); transition: transform .1s, opacity .2s; }
+.rep:hover:not(:disabled) { transform: scale(1.07); background: linear-gradient(#b8b8b8, #8b8b8b); }
+.rep:disabled { cursor: default; opacity: .45; }
+.marque { position: absolute; width: 70px; height: 70px; pointer-events: none; animation: pop .25s ease-out; }
+@keyframes pop { from { transform: scale(.3); } to { transform: scale(1); } }
+
+.pastille { position: absolute; width: 70px; height: 70px; }
+.compteur { position: absolute; width: 70px; height: 70px; display: flex; align-items: center; justify-content: center;
+  font-size: 28px; font-weight: 800; color: #000; pointer-events: none; }
+
+#bt-suivant { animation: clignote 1.4s ease-in-out infinite; }
+@keyframes clignote { 50% { transform: scale(1.12); } }
+
+/* ---------- Panneaux : identification, bilan, espace formateur ---------- */
+.panneau { position: absolute; display: flex; flex-direction: column; padding: 24px 30px; background: #f4f4f4;
+  border-radius: 14px; box-shadow: 0 6px 30px rgba(0,0,0,.6); color: #222; }
+.panneau h2 { margin: 0 0 6px; font-size: 30px; color: #1d7a2a; }
+.aide-txt { margin: 4px 0 12px; font-size: 17px; color: #444; }
+.panneau form { display: flex; flex-direction: column; gap: 14px; }
+.panneau label { display: flex; flex-direction: column; gap: 4px; font-size: 18px; font-weight: 600; }
+.panneau input { padding: 10px 12px; font: inherit; font-weight: 400; font-size: 22px; border: 2px solid #bbb; border-radius: 8px; }
+.panneau input:focus { outline: none; border-color: #2e9a3a; }
+.facultatif { font-weight: 400; color: #777; font-size: 15px; }
+.bt-vert { align-self: flex-start; padding: 12px 34px; border: 0; border-radius: 10px; background: #2e9a3a; color: #fff;
+  font-size: 22px; font-weight: 700; box-shadow: 0 3px 6px rgba(0,0,0,.3); }
+.bt-vert:hover { background: #24802f; }
+.bt-texte.vert { background: #2e9a3a; border-color: #2e9a3a; }
+.bt-texte.vert:hover { background: #24802f; }
+label.bt-texte { cursor: pointer; }
+.erreur { color: #c00; font-weight: 700; margin: 0; }
+#eleves-connus { margin-top: 18px; overflow-y: auto; }
+.puce { margin: 0 8px 8px 0; padding: 8px 14px; border: 2px solid #2e9a3a; border-radius: 20px; background: #fff;
+  color: #1d7a2a; font-size: 16px; font-weight: 600; }
+.puce:hover { background: #2e9a3a; color: #fff; }
+
+.defile { flex: 1; overflow: auto; border: 1px solid #ccc; border-radius: 8px; background: #fff; }
+.tableau { width: 100%; border-collapse: collapse; font-size: 15px; }
+.tableau th { position: sticky; top: 0; z-index: 1; padding: 8px 6px; background: #1d7a2a; color: #fff; font-weight: 600; }
+.tableau td { padding: 6px; border-bottom: 1px solid #e3e3e3; text-align: center; }
+.tableau .g { text-align: left; }
+.tableau tr.vide td { color: #999; }
+.tableau tr.c0 td, .matrice td.c0, .legende-tab .c0 { background: #d7f0d4; }
+.tableau tr.c1 td, .matrice td.c1, .legende-tab .c1 { background: #ffefc2; }
+.tableau tr.c3 td, .matrice td.c3, .legende-tab .c3 { background: #ffd0cc; }
+.matrice { font-size: 13px; }
+.matrice th.code { width: 30px; padding: 6px 1px; font-size: 11px; writing-mode: vertical-rl; transform: rotate(180deg); }
+.matrice th.code.leg { background: #2a5aa8; }
+.matrice td { padding: 5px 2px; border: 1px solid #e3e3e3; font-weight: 700; }
+.matrice td.g { white-space: nowrap; font-weight: 600; padding: 5px 8px; }
+.legende-tab { margin: 0 0 10px; font-size: 14px; color: #444; }
+.legende-tab span { display: inline-block; min-width: 30px; padding: 1px 6px; border-radius: 4px; text-align: center; font-weight: 700; }
+
+/* Numéros recouvrant ceux dessinés dans les écrans (l'ordre des questions est mélangé) */
+.cache-num, .cache-page { position: absolute; display: flex; align-items: center; justify-content: center;
+  pointer-events: none; font-family: Arial, sans-serif; font-weight: 700; }
+.cache-num { background: #fff; color: #3a3a3a; font-size: 38px;
+  text-shadow: 1px 1px 0 #999, -1px -1px 0 #ddd; }
+.cache-page { background: rgb(245, 226, 200); color: #222; font-size: 15px; white-space: nowrap; }
+
+/* ---------- Fin ---------- */
+.message { position: absolute; font-weight: 800; text-align: center; text-shadow: 2px 2px 0 #fff, -2px -2px 0 #fff;
+  animation: pop .4s ease-out; }
+.message.top  { left: 600px; top: 540px; font-size: 54px; color: #1d7a2a; }
+.message.cool { left: 470px; top: 560px; font-size: 54px; color: #2e9a3a; }
+.message.bof  { left: 800px; top: 590px; font-size: 54px; color: #d08a00; }
+.message.rate { left: 420px; top: 250px; width: 560px; font-size: 46px; line-height: 1.15; color: #c00; }
+
+#tourner { display: none; position: fixed; inset: 0; z-index: 10; align-items: center; justify-content: center;
+  padding: 30px; text-align: center; background: #111; color: #fff; font-size: 22px; }
+@media (orientation: portrait) and (max-width: 700px) { #tourner { display: flex; } }
+
+/* ---------- Codes d'accès (élèves et formateur) ---------- */
+.saisie-code { text-transform: uppercase; letter-spacing: 3px; text-align: center; font-size: 30px !important; }
+.ligne-form { flex-direction: row !important; flex-wrap: wrap; align-items: flex-end; gap: 16px !important; }
+.ligne-form label { font-size: 15px; }
+.ligne-form input { font-size: 18px; width: 230px; }
+.ligne-form .bt-vert { font-size: 18px; padding: 10px 22px; }
+.avertissement { display: flex; align-items: center; gap: 16px; margin: 0 0 10px; padding: 10px 14px;
+  border: 2px solid #e0a800; border-radius: 8px; background: #fff3cd; font-size: 15px; font-weight: 600; }
+.avertissement .boutons-publier { flex: none; margin-left: auto; display: flex; gap: 10px; }
+.avertissement .bt-vert { font-size: 16px; padding: 8px 18px; }
+.sync-etat { position: absolute; left: 270px; top: 750px; width: 780px; font-size: 15px; font-weight: 700; color: #fff; text-shadow: 0 1px 3px #000; }
+.sync-etat.ok { color: #9be39f; }
+.sync-etat.cours { color: #ffe08a; }
+.sync-etat.ko { color: #ffb3b3; }
+#cloud-ligne { display: flex; align-items: center; gap: 10px; }
+#cloud-etat { font-weight: 600; }
+.statut { margin: 0 0 10px; padding: 10px 14px; border: 2px solid; border-radius: 8px; font-size: 15px; }
+.statut.ok { border-color: #2e9a3a; background: #e6f4e8; }
+.statut.attente { border-color: #e0a800; background: #fff3cd; }
+.statut.erreur { border-color: #c00; background: #fde8e8; }
+.statut-ligne { display: flex; align-items: center; gap: 14px; font-weight: 700; font-size: 18px; }
+.statut-ligne .mini { margin-left: auto; }
+.statut-detail { margin: 4px 0 0; font-weight: 600; }
+.statut-detail:empty { display: none; }
+.etapes { margin: 8px 0 0; padding-left: 24px; font-weight: 600; }
+.etapes li { margin: 5px 0; }
+.etapes .bt-vert { font-size: 14px; padding: 4px 14px; margin: 0 6px; }
+.tableau .code-clair { font-family: Consolas, "Courier New", monospace; font-size: 20px; font-weight: 700; letter-spacing: 2px; }
+.tableau td.actions { white-space: nowrap; }
+.mini { margin: 0 3px; padding: 4px 10px; border: 1px solid #888; border-radius: 6px; background: #fff; font-size: 14px; }
+.mini:hover { background: #e9e9e9; }
+.tableau tr.etat-ajout td { background: #e8f3ff; }
+.tableau tr.etat-retrait td { background: #f3e3e3; color: #888; text-decoration: line-through; }
+.tableau tr.etat-retrait td.actions { text-decoration: none; }
+
+
+/* ====================== Specifique TESTWEB ====================== */
+.titre-accueil { position: absolute; left: 8px; top: 438px; width: 930px; height: 90px; display: flex; align-items: center;
+  justify-content: center; text-align: center; color: #fff; font-size: 40px; font-weight: 800; letter-spacing: 2px;
+  text-shadow: 0 3px 6px #000; }
+
+/* Choix du test : 5 cartes en deux colonnes (R408 | R457 + NT24) */
+.grille-tests { position: absolute; left: 30px; right: 30px; top: 160px; height: 565px; padding: 18px; background: #f2f2f2;
+  border-radius: 10px; overflow-y: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-content: start; }
+.col-menu { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.grille-tests .rubrique-menu { margin: 0; font-size: 20px; font-weight: 700; color: #1d7a2a; }
+.col-menu .rubrique-menu:not(:first-child) { margin-top: 14px; }
+.carte-test { position: relative; flex: none; height: 148px; display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 12px 190px 12px 22px;
+  text-align: left; border: 2px solid #ccc; border-radius: 12px; background: #fff; color: #222;
+  transition: border-color .15s, transform .12s; }
+.carte-test:hover { border-color: #2e9a3a; transform: translateY(-2px); }
+.carte-test .t1 { font-size: 28px; font-weight: 800; color: #1d4f9a; }
+.carte-test .t2 { font-size: 17px; color: #444; }
+.carte-test .t3 { font-size: 14px; color: #777; }
+.carte-test.fait { border-color: #2e9a3a; }
+.carte-test .res { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); width: 160px; text-align: center; }
+.carte-test .res .n { font-size: 40px; font-weight: 800; line-height: 1; }
+.carte-test .res .n small { font-size: 18px; font-weight: 600; color: #666; }
+.carte-test .res .essais { margin-top: 6px; font-size: 14px; color: #555; }
+.carte-test .res.c0 .n { color: #1d7a2a; } .carte-test .res.c1 .n { color: #c98a00; } .carte-test .res.c3 .n { color: #c00; }
+.carte-test .res.vide .n { color: #bbb; font-size: 22px; font-weight: 600; }
+.aucun-test { grid-column: 1 / -1; padding: 30px; font-size: 20px; color: #555; }
+
+/* Identification : deux colonnes */
+.deux-col { display: flex; gap: 34px; align-items: flex-start; }
+.col-champs { flex: 1; display: flex; flex-direction: column; gap: 14px; }
+.col-tests { flex: 1; margin: 0; padding: 12px 18px 14px; border: 2px solid #bbb; border-radius: 10px; background: #fff; }
+.col-tests legend { padding: 0 8px; font-size: 18px; font-weight: 700; color: #1d7a2a; }
+.col-tests .rubrique { margin: 8px 0 4px; font-size: 15px; font-weight: 700; color: #1d4f9a; }
+.panneau label.coche { flex-direction: row; align-items: center; gap: 10px; margin: 3px 0; font-size: 19px; font-weight: 500; cursor: pointer; }
+.panneau label.coche input { width: 24px; height: 24px; padding: 0; accent-color: #2e9a3a; }
+
+/* Fin du test : la note sur 20 */
+.note-fin { position: absolute; left: 880px; top: 462px; width: 360px; padding: 14px 18px 16px; text-align: center;
+  background: rgba(255,255,255,.93); border: 3px solid #1d4f9a; border-radius: 14px; box-shadow: 0 4px 14px rgba(0,0,0,.4);
+  animation: pop .4s ease-out; }
+.note-titre { font-size: 17px; font-weight: 700; color: #1d4f9a; letter-spacing: 1px; text-transform: uppercase; }
+.note-val { font-size: 78px; font-weight: 800; line-height: 1.05; color: #1d7a2a; }
+.note-val small { font-size: 32px; font-weight: 600; color: #555; }
+.note-val.c1 { color: #c98a00; } .note-val.c3 { color: #c00; }
+.note-detail { font-size: 18px; font-weight: 600; color: #333; }
+
+/* Question : bouton choisi (l'eleve repere son choix, sans correction) */
+.rep.choisi { opacity: 1; background: linear-gradient(#3b7bd4, #1d4f9a); box-shadow: 0 0 0 4px #ffd400, 0 3px 6px rgba(0,0,0,.45); }
+.rep:disabled:not(.choisi) { opacity: .35; }
+.tableau .note { font-weight: 800; }

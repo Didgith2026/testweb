@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Test théorique de certification – travail en hauteur</title>
+<meta name="description" content="Tests théoriques de certification : Annexe 3, Annexe 4, Annexe 5 (R408), R457 et NT24.">
+<link rel="icon" href="img/logoeducR408.png">
+<link rel="stylesheet" href="css/style.css?v=2">
+</head>
+<body>
+<div id="cadre">
+ <div id="scene">
+
+  <!-- ACCUEIL -->
+  <section id="ecran-accueil" class="ecran">
+   <img class="fond" src="img/Demarrage.jpg" alt="">
+   <div class="titre-accueil">TEST THÉORIQUE DE CERTIFICATION</div>
+   <button id="bt-entrer" class="bt-image" style="left:1096px;top:625px;width:140px;height:140px" aria-label="Entrer">
+    <img src="img/Echdem.png" data-etats="2" alt="">
+   </button>
+   <div class="legende" style="left:1096px;top:766px;width:140px">ENTRER</div>
+   <button id="bt-formateur" class="bt-texte discret" style="left:30px;top:745px">🔒 Espace formateur</button>
+  </section>
+
+  <!-- CODE D'ACCÈS DONNÉ PAR LE FORMATEUR -->
+  <section id="ecran-acces" class="ecran">
+   <img class="fond" src="img/Demarrage1.jpg" alt="">
+   <div class="panneau" style="left:340px;top:200px;width:600px;height:340px">
+    <h2>Code d'accès</h2>
+    <p class="aide-txt">Tape le code que ton formateur t'a donné pour passer les tests.</p>
+    <form id="f-acces" autocomplete="off">
+     <label>Code <input id="i-acces" class="saisie-code" maxlength="30" autocapitalize="characters" spellcheck="false"></label>
+     <button type="submit" class="bt-vert">Valider</button>
+     <p id="acces-erreur" class="erreur"></p>
+    </form>
+   </div>
+   <button id="bt-acces-retour" class="bt-texte" style="left:30px;top:740px">◀ Accueil</button>
+  </section>
+
+  <!-- IDENTIFICATION ET CHOIX DES TESTS -->
+  <section id="ecran-ident" class="ecran">
+   <img class="fond" src="img/Demarrage1.jpg" alt="">
+   <div class="panneau" style="left:60px;top:60px;width:1160px;height:650px">
+    <h2>Identification</h2>
+    <p class="aide-txt">Tes résultats seront enregistrés à ton nom.</p>
+    <form id="f-ident" autocomplete="off">
+     <div class="deux-col">
+      <div class="col-champs">
+       <label>Nom <input id="i-nom" required maxlength="40"></label>
+       <label>Prénom <input id="i-prenom" required maxlength="40"></label>
+       <label>Classe ou groupe <span class="facultatif">(facultatif)</span> <input id="i-classe" maxlength="20"></label>
+       <label>Établissement <span class="facultatif">(facultatif)</span> <input id="i-etab" maxlength="60"></label>
+      </div>
+      <fieldset class="col-tests">
+       <legend>Choix des tests de certification</legend>
+       <p class="rubrique">Recommandation R408</p>
+       <label class="coche"><input type="checkbox" name="test" value="AM" checked> Annexe 3 · Monteur et démonteur</label>
+       <label class="coche"><input type="checkbox" name="test" value="AV" checked> Annexe 4 · Vérificateur</label>
+       <label class="coche"><input type="checkbox" name="test" value="AU" checked> Annexe 5 · Utilisateur</label>
+       <p class="rubrique">Recommandation R457</p>
+       <label class="coche"><input type="checkbox" name="test" value="AR" checked> R457 · Échafaudage roulant</label>
+       <p class="rubrique">Notice technique 24</p>
+       <label class="coche"><input type="checkbox" name="test" value="NT" checked> NT24 · Tour d'étaiement</label>
+      </fieldset>
+     </div>
+     <button type="submit" class="bt-vert">Valider ▶</button>
+     <p id="ident-erreur" class="erreur"></p>
+    </form>
+    <p id="ident-sync-info" class="aide-txt" style="display:none">☁ Tes résultats (nom, classe, tests faits, note) sont envoyés automatiquement à ton formateur.</p>
+    <div id="eleves-connus"></div>
+   </div>
+   <button id="bt-ident-retour" class="bt-texte" style="left:30px;top:740px">◀ Accueil</button>
+  </section>
+
+  <!-- BILAN DE L'ÉLÈVE -->
+  <section id="ecran-bilan" class="ecran">
+   <img class="fond" src="img/Demarrage1.jpg" alt="">
+   <div class="panneau" style="left:30px;top:40px;width:1220px;height:680px">
+    <h2 id="bilan-titre">Mon bilan</h2>
+    <p id="bilan-resume" class="aide-txt"></p>
+    <div class="defile"><table id="bilan-table" class="tableau"></table></div>
+   </div>
+   <button id="bt-bilan-retour" class="bt-texte" style="left:30px;top:740px">◀ Tests</button>
+   <button id="bt-bilan-export" class="bt-texte vert" style="left:880px;top:740px">⬇ Télécharger mon bilan (Excel)</button>
+  </section>
+
+  <!-- ESPACE FORMATEUR -->
+  <section id="ecran-formateur" class="ecran">
+   <img class="fond" src="img/Demarrage1.jpg" alt="">
+   <div id="form-code" class="panneau" style="left:390px;top:220px;width:500px;height:300px">
+    <h2>Espace formateur</h2>
+    <form id="f-code" autocomplete="off">
+     <label>Code d'accès <input id="i-code" type="password"></label>
+     <button type="submit" class="bt-vert">Entrer</button>
+     <p id="code-erreur" class="erreur"></p>
+    </form>
+   </div>
+   <div id="form-tableau" class="panneau" style="left:20px;top:20px;width:1240px;height:700px">
+    <h2>Récapitulatif des élèves</h2>
+    <p id="form-resume" class="aide-txt"></p>
+    <p id="cloud-ligne" class="aide-txt" style="display:none">
+     <button id="bt-form-cloud" class="mini">☁ Recharger les résultats des élèves (Google Sheets)</button>
+     <button id="bt-form-cle" class="mini" title="Changer la clé de lecture">🔑 clé</button>
+     <span id="cloud-etat"></span></p>
+    <p class="legende-tab"><span class="c0">≥ 14</span> bon <span class="c1">10 à 14</span> moyen <span class="c3">&lt; 10</span> insuffisant
+     — le chiffre est la note /20 au dernier essai ; survoler une case pour le détail.</p>
+    <div class="defile"><table id="form-table" class="tableau matrice"></table></div>
+   </div>
+   <div id="form-codes" class="panneau" style="left:20px;top:20px;width:1240px;height:700px">
+    <h2>Codes d'accès des élèves</h2>
+    <p id="codes-resume" class="aide-txt"></p>
+    <form id="f-codes" class="ligne-form" autocomplete="off">
+     <label>Classe ou groupe <input id="c-groupe" maxlength="20" placeholder="ex. 2BP"></label>
+     <label>Code <span class="facultatif">(vide = tiré au hasard)</span> <input id="c-code" maxlength="30" placeholder="ex. TEST26"></label>
+     <label>Valable jusqu'au <span class="facultatif">(facultatif)</span> <input id="c-fin" type="date"></label>
+     <button type="submit" class="bt-vert">＋ Créer le code</button>
+    </form>
+    <p id="codes-erreur" class="erreur"></p>
+    <div id="codes-statut" class="statut attente">
+     <div class="statut-ligne"><span id="codes-statut-titre">⏳ Vérification de ce qui est en ligne…</span>
+      <button id="bt-codes-verifier" class="mini">🔄 Vérifier maintenant</button></div>
+     <p id="codes-statut-detail" class="statut-detail"></p>
+     <ol id="codes-etapes" class="etapes" style="display:none">
+      <li>Cliquez sur <button id="bt-codes-copier" class="bt-vert">📋 Copier le contenu</button>
+       <button id="bt-codes-telecharger" class="mini">⬇ ou télécharger acces.js</button></li>
+      <li>Sur ce PC, double-cliquez sur <b>« Publier sur GitHub.bat »</b> (dossier TESTWEB), vérifiez la liste affichée, puis tapez <b>O</b>.</li>
+      <li>Attendez : cette page vérifie toute seule toutes les 10 secondes et passera au vert dès que c'est en ligne (en général 30 à 90 secondes).</li>
+     </ol>
+    </div>
+    <div class="defile"><table id="codes-table" class="tableau"></table></div>
+   </div>
+   <div id="form-boutons">
+    <button id="bt-form-retour" class="bt-texte" style="left:20px;top:740px">◀ Accueil</button>
+    <button id="bt-form-codes" class="bt-texte v-recap" style="left:150px;top:740px">🔑 Codes d'accès</button>
+    <label class="bt-texte v-recap" style="left:370px;top:740px">📂 Importer des bilans (.csv)
+     <input id="i-import" type="file" accept=".csv,text/csv" multiple hidden></label>
+    <button id="bt-form-export" class="bt-texte vert v-recap" style="left:710px;top:740px">⬇ Exporter tout (Excel)</button>
+    <button id="bt-form-effacer" class="bt-texte discret v-recap" style="left:1010px;top:745px">Effacer les données du poste</button>
+    <button id="bt-form-recap" class="bt-texte v-codes" style="left:150px;top:740px">📊 Récapitulatif des élèves</button>
+   </div>
+  </section>
+
+  <!-- CHOIX DU TEST -->
+  <section id="ecran-menu" class="ecran">
+   <img class="fond" src="img/Demarrage1.jpg" alt="">
+   <header class="menu-tete">
+    <img src="img/logoeducR408.png" alt="" class="menu-logo">
+    <div>
+     <h1>Tests théoriques de certification</h1>
+     <p id="menu-eleve">Choisis ton test</p>
+    </div>
+   </header>
+   <div id="grille" class="grille-tests"></div>
+   <span id="sync-etat" class="sync-etat" style="display:none"></span>
+   <button id="bt-menu-retour" class="bt-texte" style="left:30px;top:740px">◀ Changer d'élève</button>
+   <button id="bt-menu-tests" class="bt-texte" style="left:300px;top:740px">☑ Modifier mes tests</button>
+   <button id="bt-mon-bilan" class="bt-texte vert" style="left:1070px;top:740px">📋 Mon bilan</button>
+  </section>
+
+  <!-- ACCUEIL D'UN TEST -->
+  <section id="ecran-intro" class="ecran">
+   <img class="fond" src="img/Demarrage1.jpg" alt="">
+   <img id="intro-img" class="diapo" style="left:20px;top:50px;width:1240px;height:710px" alt="">
+   <button id="bt-go" class="bt-image" style="left:28px;top:561px;width:140px;height:130px" aria-label="Commencer le test">
+    <img src="img/Echdem.png" data-etats="2" alt="">
+   </button>
+   <button class="bt-quitter" aria-label="Retour au choix du test">✕ Retour</button>
+  </section>
+
+  <!-- QUESTION : une seule réponse, définitive, sans correction -->
+  <section id="ecran-question" class="ecran">
+   <img class="fond" src="img/Demarrage1.jpg" alt="">
+   <img id="q-img" class="diapo" alt="">
+   <div id="q-num" class="cache-num" aria-hidden="true"></div>
+   <div id="q-page" class="cache-page" aria-hidden="true"></div>
+   <div id="q-reponses"></div>
+   <button id="bt-suivant" class="bt-image" style="left:1155px;top:644px;width:70px;height:70px" aria-label="Question suivante">
+    <img src="img/Suivant.png" data-etats="2" alt="">
+   </button>
+   <button class="bt-quitter" aria-label="Abandonner le test">✕ Abandonner</button>
+  </section>
+
+  <!-- FIN DU TEST -->
+  <section id="ecran-fin" class="ecran">
+   <img class="fond" src="img/Demarrage1.jpg" alt="">
+   <img id="fin-img" class="diapo" style="left:20px;top:50px;width:1240px;height:710px" alt="">
+   <div id="fin-note" class="note-fin" aria-live="polite">
+    <div class="note-titre" id="fin-titre"></div>
+    <div class="note-val"><span id="fin-note-val">0</span><small> / 20</small></div>
+    <div class="note-detail"><span id="fin-vert">0</span> bonnes réponses · <span id="fin-jaune">0</span> erreurs</div>
+   </div>
+   <button id="bt-fin" class="bt-image" style="left:33px;top:542px;width:140px;height:120px" aria-label="Retour au choix du test">
+    <img src="img/Sans_titre-removebg-preview.png" data-etats="2" alt="">
+   </button>
+   <button id="bt-recommencer" class="bt-texte" style="left:1040px;top:740px">↻ Recommencer</button>
+  </section>
+
+ </div>
+</div>
+<div id="tourner">Tournez votre appareil à l'horizontale ↻</div>
+<script src="js/data.js?v=1"></script>
+<script>document.write('<script src="js/acces.js?t=' + Date.now() + '"><\/script>');</script>
+<script src="js/sync.js?v=1"></script>
+<script src="js/app.js?v=3"></script>
+</body>
+</html>
