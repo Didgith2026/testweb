@@ -9,7 +9,7 @@
   const CLE_COURANT = "testweb.eleve";     // élève actuellement identifié
   // Code de l'espace formateur : seule son empreinte SHA-256 est écrite ici, le code lui-même n'apparaît nulle part.
   // Ici : la même empreinte que R408WEB, donc le même code formateur. Pour en choisir un autre : voir README.md.
-  const EMPREINTE_CODE = "11fd52c0f08a547b2596146bb559440de7d9248252c57d31f3b7bab8d46be724";
+  const EMPREINTE_CODE = "3ec248805ec715467f8370d10d0d7022db764f2862ee8e01c92dcf83e60d6901";
   // Seuils de couleur des notes /20 dans le récapitulatif (à ajuster si besoin ; le logiciel d'origine n'affiche que la note)
   const SEUIL_BON = 14, SEUIL_MOYEN = 10;
 
