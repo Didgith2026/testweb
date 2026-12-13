@@ -47,8 +47,15 @@ et non à un entraînement.
 
 ## Le travail du formateur
 
-**Espace formateur** (bouton en bas à gauche de l'accueil) : même code que R408WEB (seule l'empreinte SHA-256 est dans
-`EMPREINTE_CODE`, au début de `js/app.js` ; pour la changer, voir le README de R408WEB, même commande PowerShell).
+**Espace formateur** (bouton en bas à gauche de l'accueil) : seule l'empreinte SHA-256 du code est dans
+`EMPREINTE_CODE`, au début de `js/app.js`. **Au départ c'est le même code que R408WEB** ; pour donner à TESTWEB son propre
+code, double-cliquez sur **`Changer le code formateur.bat`** (le code est saisi masqué, jamais écrit dans le site), puis sur
+`Publier sur GitHub.bat`.
+
+**Ce qui est séparé de R408WEB** : le dépôt GitHub et l'adresse du site, la feuille et le script Google, la liste des codes
+d'accès élèves (`js/acces.js`, sel de calcul `TESTWIN-ACCES` : un code d'accès R408WEB n'ouvre pas TESTWEB et inversement),
+et toutes les données mémorisées dans le navigateur (clés `testweb.*` contre `r408.*`). Un code élève de l'un ne donne
+donc aucun accès à l'autre ; seul le code formateur est partagé tant que vous n'avez pas lancé le `.bat` ci-dessus.
 
 - **Récapitulatif** : une ligne par élève, une colonne par test, la **note /20** au dernier essai. Couleurs :
   vert ≥ 14, jaune de 10 à 14, rouge < 10 (seuils `SEUIL_BON` et `SEUIL_MOYEN` en tête de `app.js` : le logiciel
