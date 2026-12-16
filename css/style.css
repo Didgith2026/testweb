@@ -11,7 +11,8 @@ html, body { margin: 0; height: 100%; background: #111; overflow: hidden;
 .ecran.actif { display: block; animation: apparait .25s ease-out; }
 @keyframes apparait { from { opacity: 0; } to { opacity: 1; } }
 
-.fond { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* Comme dans Testwin03 : le fond est etire sur toute la fenetre (bande de photos en haut, bandeau de texte en bas), pas rogne */
+.fond { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; }
 .diapo { position: absolute; object-fit: fill; background: #fff; box-shadow: 0 2px 12px rgba(0,0,0,.6); }
 
 button { font: inherit; cursor: pointer; }
